@@ -1,0 +1,215 @@
+/* Illinois Farmland PI & Property Tax Calculator — mobile-first, no external dependencies */
+:root {
+  --green-900: #1d3b22;
+  --green-800: #274d2c;
+  --green-700: #2f6b3a;
+  --green-600: #3d8449;
+  --green-100: #e6f1e4;
+  --gold: #c9a227;
+  --soil: #7a5a36;
+  --bg: #f7f6f1;
+  --card: #ffffff;
+  --text: #1f2421;
+  --muted: #5b635d;
+  --line: #dcded6;
+  --danger: #a3261c;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 18px rgba(29,59,34,.07);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+img, svg { max-width: 100%; }
+a { color: var(--green-700); }
+a:hover { color: var(--green-900); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+.site-header { background: var(--green-900); color: #fff; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-top: .8rem; padding-bottom: .8rem; }
+.brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 700; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.site-nav a { color: #e9f3e6; text-decoration: none; font-size: .95rem; padding: .25rem 0; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+main { padding-bottom: 2rem; }
+.hero { padding: 1.6rem 0 .6rem; }
+.hero h1 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 .5rem; color: var(--green-900); }
+.hero p { margin: 0; color: var(--muted); max-width: 70ch; }
+.badge { display: inline-block; background: var(--green-100); color: var(--green-800); border-radius: 999px; padding: .15rem .7rem; font-size: .82rem; font-weight: 600; margin-bottom: .6rem; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; margin: 1.1rem 0; }
+.card h2 { margin-top: 0; font-size: 1.3rem; color: var(--green-900); }
+.card h3 { font-size: 1.05rem; margin: 1rem 0 .4rem; color: var(--green-800); }
+section.prose h2 { font-size: 1.3rem; color: var(--green-900); margin-bottom: .4rem; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+
+/* Tabs */
+.tabs { display: flex; gap: .4rem; border-bottom: 2px solid var(--line); margin-bottom: 1rem; overflow-x: auto; }
+.tab {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--muted);
+  padding: .7rem .8rem; border-bottom: 3px solid transparent; margin-bottom: -2px;
+  white-space: nowrap; min-height: 44px;
+}
+.tab[aria-selected="true"] { color: var(--green-900); border-bottom-color: var(--green-700); }
+.tab:hover { color: var(--green-800); }
+
+/* Forms */
+label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .25rem; }
+input[type="text"], input[type="number"], select {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--text);
+  padding: .55rem .6rem; border: 1px solid #bfc5bb; border-radius: 9px; background: #fff; min-height: 44px;
+}
+input[type="number"] { -moz-appearance: textfield; }
+.hint { font-size: .82rem; color: var(--muted); margin: .2rem 0 0; }
+.grid { display: grid; gap: .8rem; }
+.grid-2 { grid-template-columns: 1fr; }
+.checks { display: grid; gap: .5rem; }
+.check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 500; }
+.check input { width: 20px; height: 20px; margin-top: .2rem; flex: none; accent-color: var(--green-700); }
+
+.btn {
+  appearance: none; font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: 9px; padding: .55rem .95rem; min-height: 44px;
+  border: 1px solid var(--green-700); background: var(--green-700); color: #fff;
+}
+.btn:hover { background: var(--green-800); }
+.btn-secondary { background: #fff; color: var(--green-800); }
+.btn-secondary:hover { background: var(--green-100); }
+.btn-danger { background: #fff; color: var(--danger); border-color: #e0b4af; padding: .4rem .7rem; }
+.btn-danger:hover { background: #fbeceb; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+/* Soil rows */
+.soil-rows { display: grid; gap: .7rem; }
+.soil-row {
+  display: grid; gap: .55rem; grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line); border-radius: 11px; padding: .7rem; background: #fbfbf8;
+}
+.soil-row .f-parcel, .soil-row .f-soil, .soil-row .f-use { grid-column: span 1; }
+.soil-row .f-use { grid-column: 1 / -1; }
+.soil-row .row-actions { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.soil-row .row-num { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.soil-head { display: none; }
+
+/* Tables */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; background: #fff; }
+th, td { padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--green-100); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tfoot td { font-weight: 700; background: #fbfbf8; }
+tr.hl td { background: #fff6d8; }
+.pi-grid { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+#county-table th { white-space: normal; }
+#county-table { min-width: 720px; }
+.pi-table td, .pi-table th { padding: .4rem .55rem; }
+
+/* Results */
+.results { margin-top: 1rem; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.stat { background: var(--green-100); border-radius: 11px; padding: .7rem .8rem; }
+.stat .k { display: block; font-size: .8rem; color: var(--green-800); font-weight: 600; }
+.stat .v { display: block; font-size: 1.2rem; font-weight: 800; color: var(--green-900); font-variant-numeric: tabular-nums; }
+.stat.primary { background: var(--green-800); grid-column: 1 / -1; }
+.stat.primary .k, .stat.primary .v { color: #fff; }
+.stat.primary .v { font-size: 1.6rem; }
+.errors { background: #fbeceb; border: 1px solid #e0b4af; color: var(--danger); border-radius: 10px; padding: .6rem .9rem; margin-top: .8rem; }
+.errors ul { margin: .2rem 0; padding-left: 1.2rem; }
+.notes { font-size: .86rem; color: var(--muted); margin-top: .6rem; }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--line); padding: .9rem 0; }
+.faq h3 { margin: 0 0 .35rem; font-size: 1.08rem; color: var(--green-800); }
+.faq p { margin: 0 0 .5rem; }
+
+/* Cross link */
+.crosslink { display: block; text-decoration: none; color: inherit; border: 1px solid #c9d9ef; background: #f1f6fd; border-radius: var(--radius); padding: 1rem; }
+.crosslink:hover { border-color: #7ea3d8; }
+.crosslink .eyebrow { font-size: .8rem; font-weight: 700; color: #2b5797; text-transform: uppercase; letter-spacing: .04em; }
+.crosslink strong { display: block; margin: .25rem 0; color: #1d3d6b; font-size: 1.05rem; }
+
+details.lookup { border: 1px solid var(--line); border-radius: 10px; padding: .4rem .8rem; background: #fff; }
+details.lookup > summary { cursor: pointer; font-weight: 700; color: var(--green-900); padding: .4rem 0; min-height: 44px; display: flex; align-items: center; }
+.lookup-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: .4rem 0 .7rem; }
+.lookup-tools > div { flex: 1 1 180px; }
+
+.site-footer { background: var(--green-900); color: #dfeadb; margin-top: 2rem; padding: 1.4rem 0; font-size: .9rem; }
+.site-footer a { color: #fff; }
+.site-footer p { margin: .3rem 0; }
+
+@media (min-width: 640px) {
+  .hero h1 { font-size: 2.1rem; }
+  .card { padding: 1.4rem; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .stat.primary { grid-column: span 2; }
+  #county-table { min-width: 0; }
+}
+@media (min-width: 900px) {
+  .pi-grid { grid-template-columns: repeat(2, 1fr); }
+  .soil-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .soil-row {
+    grid-template-columns: 1.1fr 1.1fr 1.8fr .8fr .8fr auto;
+    align-items: end;
+  }
+  .soil-row .f-use { grid-column: auto; }
+  .soil-row .row-actions { grid-column: auto; justify-content: flex-end; }
+  .soil-row .row-num { display: none; }
+  .soil-head {
+    display: grid; grid-template-columns: 1.1fr 1.1fr 1.8fr .8fr .8fr auto; gap: .55rem;
+    font-size: .85rem; font-weight: 700; color: var(--green-900); padding: 0 .75rem;
+  }
+  .soil-head span:last-child { width: 92px; }
+}
+@media print {
+  .site-header, .site-footer, .tabs, .btn-row, .btn-danger, .crosslink { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; }
+}
+
+/* Phones: let the PI lookup table fit without sideways scrolling */
+@media (max-width: 639px) {
+  .pi-table { font-size: .84rem; }
+  .pi-table th, .pi-table td { padding: .38rem .3rem; }
+  .pi-table th { white-space: normal; }
+}
+.scroll-hint { display: none; }
+@media (max-width: 899px) {
+  .scroll-hint { display: block; font-size: .82rem; color: var(--muted); margin: .3rem 0; }
+}
+/* Result tables: tighter cells on phones */
+@media (max-width: 639px) {
+  #farm-breakdown, #farm-parcels, #farm-byuse { font-size: .84rem; }
+  #farm-breakdown th, #farm-breakdown td, #farm-parcels th, #farm-parcels td { padding: .38rem .35rem; }
+}
+
+/* Phones: drop secondary breakdown columns so EAV stays visible */
+@media (max-width: 639px) {
+  #farm-breakdown .col-soil, #farm-breakdown .col-peracre { display: none; }
+  #farm-breakdown td, #farm-breakdown th { white-space: normal; }
+}
+
+@media (max-width: 420px) {
+  #farm-breakdown { font-size: .8rem; }
+  #farm-breakdown th, #farm-breakdown td { padding: .34rem .26rem; }
+}
+
+@media (max-width: 639px) {
+  #farm-parcels .col-wpi { display: none; }
+  #farm-parcels { font-size: .84rem; }
+  #farm-parcels th, #farm-parcels td { padding: .38rem .35rem; }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; Methodology | Illinois Farmland PI &amp; Property Tax Calculator</title>
+  <meta name="description" content="About the Illinois Farmland Productivity Index calculator and how it estimates 2026 farmland EAV and property tax from the IDOR certified Bulletin 810 values, the 5.27% capitalization rate, and Publication 122 rules.">
+  <link rel="canonical" href="https://vr47rvz2tc-sketch.github.io/illinois-farmland-pi-calculator/about.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1d3b22">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#2f6b3a"/><path d="M10 46c8-4 14-4 22 0s14 4 22 0v8H10z" fill="#c9a227"/><path d="M32 44V26" stroke="#f3e3a3" stroke-width="4" stroke-linecap="round"/><path d="M32 32c-9 0-14-5-14-12 8 0 14 4 14 12z" fill="#b5d96a"/><path d="M32 28c9 0 14-5 14-12-8 0-14 4-14 12z" fill="#d8ecb0"/></svg>
+        <span>Illinois Farmland PI Calculator</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Calculator</a>
+        <a href="about.html" aria-current="page">About &amp; Methodology</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <h1>About &amp; Methodology</h1>
+      <p>What this calculator does, where its numbers come from, and how each estimate is calculated.</p>
+    </div>
+
+    <section class="card prose" id="about">
+      <h2>About this site</h2>
+      <p>The Illinois Farmland Productivity Index (PI) &amp; Property Tax Calculator is a free, independent educational tool for Illinois farmers, landowners, and homeowners. It estimates the equalized assessed value (EAV) of farmland from soil productivity and estimates property tax on farmland, homes, and farm homesites. It is not affiliated with the Illinois Department of Revenue (IDOR), the University of Illinois, or any county assessment office.</p>
+      <p>The farmland calculator uses the official IDOR certified farmland values for assessment year 2026, which are based on University of Illinois Bulletin 810 average-management productivity indexes. The residential tab estimates tax on property assessed at market value, including farm homesites and farm residences.</p>
+    </section>
+
+    <section class="card prose" id="methodology">
+      <h2>Methodology</h2>
+
+      <h3>Where the certified values come from</h3>
+      <p>Each year the Illinois Department of Revenue certifies the cropland EAV per acre for each average-management PI, following the recommendations of the Farmland Assessment Technical Advisory Board. Under the statutory method, average net income to farmland for each PI is capitalized by a five-year farmland income capitalization rate to find the agricultural economic value, which is then assessed at 33&#8531; percent. For assessment year 2026, the 5-year capitalization rate is 5.27 percent.</p>
+      <p>State law also limits the yearly change: any increase or decrease in the certified EAV per acre by PI cannot exceed 10 percent of the preceding year's certified assessed value of the median cropped soil, PI 111. For 2026, 10 percent of the 2025 certified value at PI 111 is $56.71. This calculator uses the published 2026 certified table for PI 82 through PI 130 exactly as certified.</p>
+
+      <h3>Farmland EAV calculation</h3>
+      <ol>
+        <li><strong>Cropland.</strong> Each soil row is valued at the 2026 certified cropland EAV per acre for its adjusted (debased) PI, multiplied by its acres.</li>
+        <li><strong>Permanent pasture.</strong> One-third of the certified cropland EAV for the adjusted PI, but not less than one-third of the PI 82 cropland EAV ($435.77 &divide; 3 = $145.26 per acre for 2026).</li>
+        <li><strong>Other farmland / woodland.</strong> One-sixth of the certified cropland EAV for the adjusted PI, but not less than one-sixth of the PI 82 cropland EAV ($435.77 &divide; 6 = $72.63 per acre for 2026).</li>
+        <li><strong>Wasteland (optional).</strong> Contributory wasteland is valued at one-sixth of the PI 82 cropland EAV ($72.63 per acre); non-contributory wasteland is valued at $0.</li>
+        <li><strong>PI below 82.</strong> For an adjusted PI below the lowest certified PI, the calculator follows the step-down method in IDOR Publication 122: it extends the change between PI 82 and PI 87 downward, and cropland cannot be assessed below one-third of the PI 82 cropland EAV.</li>
+        <li><strong>Fractional PI.</strong> If you enter a PI between two whole numbers, the certified values are interpolated in a straight line between them.</li>
+        <li><strong>Totals.</strong> Row EAVs are added to get the total farmland EAV. The weighted average PI is the acre-weighted average of the adjusted PIs entered. Because the certified table is not a straight line, the total EAV is calculated soil by soil, not from the weighted average PI.</li>
+        <li><strong>Tax.</strong> Estimated annual property tax = total EAV &times; local composite tax rate. Tax per acre = estimated tax &divide; total acres.</li>
+      </ol>
+
+      <h3>Residential and farm homesite calculation</h3>
+      <ol>
+        <li>EAV = estimated market value &times; 33&#8531;%.</li>
+        <li>Subtract homestead exemptions: the General Homestead Exemption (up to $6,000 EAV in most counties, $8,000 in counties contiguous to Cook County, and $10,000 in Cook County), the Senior Citizens Homestead Exemption ($5,000 EAV in most counties, $8,000 in Cook County and contiguous counties), and any disabled veteran or other exemption amount you enter.</li>
+        <li>Taxable EAV cannot be less than $0.</li>
+        <li>Estimated annual tax = taxable EAV &times; local composite tax rate; estimated monthly tax = annual tax &divide; 12.</li>
+      </ol>
+      <p>The General Homestead Exemption is technically the increase in EAV over the property's 1977 EAV, up to the maximum, so the calculator assumes the maximum unless you change it. Exemption amounts are from the IDOR property tax relief page (PIO-74).</p>
+
+      <h3>Tax rates</h3>
+      <p>The county quick-fill rates and the county reference table are typical values for planning only. Actual composite rates differ by taxing district and change each year. For the best estimate, enter the total tax rate printed on your tax bill.</p>
+    </section>
+
+    <section class="card prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>Illinois Department of Revenue, <a href="https://tax.illinois.gov/content/dam/soi/en/web/tax/localgovernments/property/farmland-assessment-certified-values/2026-farmland-certified-values.pdf" rel="noopener">Certified Values for Assessment Year 2026 ($ per acre)</a>.</li>
+        <li>Illinois Department of Revenue, Publication 122, Instructions for Farmland Assessments (revised January 2026).</li>
+        <li>Illinois Department of Revenue, <a href="https://tax.illinois.gov/localgovernments/property/taxrelief.html" rel="noopener">Property Tax Relief &ndash; Homestead Exemptions (PIO-74)</a>.</li>
+        <li>University of Illinois Extension, Bulletin 810 (average management, property tax) and Bulletin 811 (optimum management, farmland sales) soil productivity ratings.</li>
+        <li>35 ILCS 200/10-115 through 10-125 (farmland assessment) and 35 ILCS 200/15-175 (General Homestead Exemption).</li>
+      </ul>
+    </section>
+
+    <section class="card prose" id="disclaimer">
+      <h2>Estimates only</h2>
+      <p>All results are estimates for general information and are not tax, legal, or appraisal advice. Official assessments are made by township and county assessment officials, and official tax amounts appear on your county tax bill. Flood adjustments, soil complex adjustments, preferential assessments, farm buildings, exemptions, and local multipliers can change an actual assessment. Always verify with your county supervisor of assessments.</p>
+    </section>
+
+    <section class="card" id="related-tools" aria-labelledby="related-heading-about">
+      <h2 id="related-heading-about">Related Illinois Homeowner Tools</h2>
+      <a class="crosslink" href="https://vr47rvz2tc-sketch.github.io/ameren-il-calculator/">
+        <span class="eyebrow">Ameren Illinois</span>
+        <strong>Planning solar, battery storage, or backup power on your property? Try our Ameren Illinois Electric Rate, Illinois Shines &amp; Backup Power Calculator</strong>
+      </a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="./">Calculator</a> &middot; <a href="about.html">About &amp; Methodology</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="https://vr47rvz2tc-sketch.github.io/ameren-il-calculator/">Ameren Illinois Calculator</a></p>
+      <p>Data: Illinois Department of Revenue certified farmland values for assessment year 2026. Estimates only.</p>
+    </div>
+  </footer>
+</body>
+</html>

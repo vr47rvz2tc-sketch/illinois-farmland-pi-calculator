@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Illinois Farmland Productivity Index (PI) &amp; Property Tax Calculator 2026 | Bulletin 810</title>
+  <meta name="description" content="Free 2026 Illinois farmland Productivity Index (PI) and property tax calculator using the official IDOR Bulletin 810 certified farmland EAV table (PI 82–130). Estimate cropland, pasture, and woodland EAV, weighted average PI, and tax for multiple parcels, plus a residential and farm homesite estimator.">
+  <link rel="canonical" href="https://vr47rvz2tc-sketch.github.io/illinois-farmland-pi-calculator/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Illinois Farmland PI &amp; Property Tax Calculator 2026">
+  <meta property="og:description" content="Estimate Illinois farmland assessed value and property tax from the 2026 IDOR certified Bulletin 810 PI values.">
+  <meta property="og:url" content="https://vr47rvz2tc-sketch.github.io/illinois-farmland-pi-calculator/">
+  <meta name="theme-color" content="#1d3b22">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Illinois Farmland Productivity Index (PI) & Property Tax Calculator",
+    "url": "https://vr47rvz2tc-sketch.github.io/illinois-farmland-pi-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "description": "Estimates 2026 Illinois farmland equalized assessed value and property tax from the Illinois Department of Revenue certified Bulletin 810 productivity index values, and estimates residential or farm homesite property tax.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Illinois calculate farmland property tax using the Productivity Index?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Illinois does not assess farmland on its market sale price. Instead, the assessor identifies each soil type on the farm, assigns its Bulletin 810 average-management productivity index (PI), and adjusts that PI for slope and erosion. The adjusted, or debased, PI is matched to the equalized assessed value (EAV) per acre that the Illinois Department of Revenue certifies for that assessment year. The EAV per acre is multiplied by the acres of that soil, the results for every soil and land use are added together, and the total farmland EAV is multiplied by the local tax rate to produce the tax bill."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bulletin 810 (tax) vs Bulletin 811 (sales/rent): why do the numbers differ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The University of Illinois published two productivity indexes for Illinois soils. Bulletin 810 rates soils under average management and is the index used to calculate Illinois farmland productivity for property tax. Bulletin 811 rates soils under optimum management and is the index used in farmland sales to value farm soils for productivity, and it is also widely used in cash-rent discussions. Bulletin 811 index values are higher than Bulletin 810 values for the same soil; for example, Drummer silty clay loam (soil 152) is PI 127 in Bulletin 810 but PI 144 in Bulletin 811. For a property tax estimate, use the Bulletin 810 PI shown on the farm assessment record, not a Bulletin 811 number from a sale listing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are cropland, pasture, and other farmland assessed at?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cropland is assessed at the full certified EAV for its adjusted PI. Permanent pasture is assessed at one-third of the certified cropland EAV for its adjusted PI, but not less than one-third of the cropland EAV for the lowest certified PI, which is $145.26 per acre for 2026. Other farmland, such as woodland, woodlots, woodland pasture, and farm building lots other than homesites, is assessed at one-sixth of the certified cropland EAV, but not less than one-sixth of the lowest certified cropland EAV, which is $72.63 per acre for 2026. Wasteland that contributes to the farm is generally assessed at that same one-sixth minimum, and wasteland with no contributory value may receive a zero assessment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a \"debased\" PI and the 10% assessment-change limit (median PI 111, +$56.71 cap for 2026)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A debased PI is the soil's Bulletin 810 productivity index after it has been reduced for slope and erosion, and sometimes for flooding or other limitations. For example, a soil with a PI of 108 mapped as 280C2 is adjusted by 93 percent for slope and erosion, giving a debased PI of 100. Separately, state law says that the certified EAV per acre for any PI cannot rise or fall by more than 10 percent of the prior year's certified value of the median cropped soil, which is PI 111. For assessment year 2026, 10 percent of the 2025 certified value at PI 111 is $56.71, so the certified table reflects that limit rather than the full value that farm income alone would support."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find the soil types and PI on my farm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The best source is the farm property record card kept by your county supervisor of assessments or township assessor, which lists each soil ID, its acres, the adjusted PI, the land-use category, and the certified value used. You can ask that office for a copy by parcel number, and many counties also offer an online GIS or parcel search. You can also map your soils yourself with the free USDA NRCS Web Soil Survey and match each soil ID to its Bulletin 810 PI in IDOR Publication 122, then apply the slope and erosion adjustment. If your own estimate differs from the assessment record, the county assessment office is the official source."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#2f6b3a"/><path d="M10 46c8-4 14-4 22 0s14 4 22 0v8H10z" fill="#c9a227"/><path d="M32 44V26" stroke="#f3e3a3" stroke-width="4" stroke-linecap="round"/><path d="M32 32c-9 0-14-5-14-12 8 0 14 4 14 12z" fill="#b5d96a"/><path d="M32 28c9 0 14-5 14-12-8 0-14 4-14 12z" fill="#d8ecb0"/></svg>
+        <span>Illinois Farmland PI Calculator</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Calculator</a>
+        <a href="#county-reference">Counties</a>
+        <a href="#pi-lookup">PI Table</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">About &amp; Methodology</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <span class="badge">Assessment Year 2026 &middot; IDOR certified Bulletin 810 values</span>
+      <h1>Illinois Farmland Productivity Index (PI) &amp; Property Tax Calculator</h1>
+      <p>Estimate the 2026 equalized assessed value (EAV) and property tax on Illinois farmland from each soil's adjusted Bulletin 810 productivity index, land use, and acreage, across one or more parcels. A second tab estimates tax on a home or farm homesite. All results are estimates; your county assessment office and tax bill are the official record.</p>
+    </div>
+
+    <section class="card" id="calculator" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Calculators</h2>
+      <div class="tabs" role="tablist" aria-label="Calculator type">
+        <button class="tab" role="tab" id="tab-farmland" aria-controls="panel-farmland" aria-selected="true" type="button">Farmland PI &amp; Property Tax</button>
+        <button class="tab" role="tab" id="tab-residential" aria-controls="panel-residential" aria-selected="false" tabindex="-1" type="button">Residential / Farm Homesite</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div role="tabpanel" id="panel-farmland" aria-labelledby="tab-farmland">
+        <h3>Farmland PI &amp; Multi-Parcel Property Tax Calculator</h3>
+        <p class="muted small">Enter one row per soil type and land use. Use the <strong>adjusted (debased) PI</strong> from your farm assessment card when you have it. Give rows a parcel name to see subtotals for each parcel. Each soil is valued from the certified table individually, which is how assessors calculate farmland EAV.</p>
+
+        <form id="farm-form" novalidate>
+          <div class="soil-head" aria-hidden="true"><span>Parcel</span><span>Soil ID (optional)</span><span>Land use</span><span>Adjusted PI</span><span>Acres</span><span></span></div>
+          <div class="soil-rows" id="soil-rows"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="add-row">+ Add soil row</button>
+            <button type="button" class="btn btn-secondary" id="load-example">Load example farm</button>
+            <button type="button" class="btn btn-secondary" id="clear-rows">Clear rows</button>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:1rem">
+            <div>
+              <label for="farm-county">County quick-fill (typical composite rate on EAV)</label>
+              <select id="farm-county">
+                <option value="">Choose a county&hellip;</option>
+                <option value="piatt">Piatt County (7.5%)</option>
+                <option value="champaign">Champaign County (7.8%)</option>
+                <option value="macon">Macon County (7.5%)</option>
+                <option value="mclean">McLean County (8.0%)</option>
+                <option value="sangamon">Sangamon County (7.5%)</option>
+                <option value="dewitt">DeWitt County (7.2%)</option>
+                <option value="douglas">Douglas County (7.0%)</option>
+                <option value="custom">Custom rate</option>
+              </select>
+            </div>
+            <div>
+              <label for="farm-rate">Composite tax rate (% of EAV)</label>
+              <input type="number" id="farm-rate" inputmode="decimal" min="0" max="30" step="0.0001" value="7.5">
+              <p class="hint">Use the total rate printed on your tax bill for the most accurate estimate. County quick-fill rates are typical midpoints, not official rates.</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn" id="farm-calc">Calculate farmland tax</button>
+          </div>
+        </form>
+
+        <div class="errors" id="farm-errors" role="alert" hidden></div>
+
+        <div class="results" id="farm-results" aria-live="polite" hidden>
+          <h3>Estimated farmland assessment and tax</h3>
+          <div class="stats">
+            <div class="stat primary"><span class="k">Estimated annual property tax</span><span class="v" id="farm-tax">&mdash;</span></div>
+            <div class="stat"><span class="k">Total farmland EAV</span><span class="v" id="farm-eav">&mdash;</span></div>
+            <div class="stat"><span class="k">Total acres</span><span class="v" id="farm-acres">&mdash;</span></div>
+            <div class="stat"><span class="k">Weighted average PI</span><span class="v" id="farm-wpi">&mdash;</span></div>
+            <div class="stat"><span class="k">Tax per acre</span><span class="v" id="farm-tax-acre">&mdash;</span></div>
+            <div class="stat"><span class="k">EAV per acre</span><span class="v" id="farm-eav-acre">&mdash;</span></div>
+          </div>
+
+          <h3>Row breakdown</h3>
+          <p class="scroll-hint">Swipe sideways on the table to see every column.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Row breakdown">
+            <table id="farm-breakdown">
+              <thead><tr><th>Parcel</th><th class="col-soil">Soil</th><th>Land use</th><th class="num">Adj. PI</th><th class="num">Acres</th><th class="num col-peracre">EAV / acre</th><th class="num">EAV</th></tr></thead>
+              <tbody id="farm-breakdown-body"></tbody>
+              <tfoot><tr><td class="foot-label" colspan="4">Total</td><td class="num" id="farm-foot-acres"></td><td class="col-peracre"></td><td class="num" id="farm-foot-eav"></td></tr></tfoot>
+            </table>
+          </div>
+
+          <div id="farm-parcels-wrap" hidden>
+            <h3>Parcel subtotals</h3>
+            <div class="table-scroll">
+              <table id="farm-parcels">
+                <thead><tr><th>Parcel</th><th class="num">Acres</th><th class="num col-wpi">Weighted PI</th><th class="num">EAV</th><th class="num">Est. tax</th></tr></thead>
+                <tbody id="farm-parcels-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3>By land use</h3>
+          <div class="table-scroll">
+            <table id="farm-byuse">
+              <thead><tr><th>Land use</th><th class="num">Acres</th><th class="num">EAV</th></tr></thead>
+              <tbody id="farm-byuse-body"></tbody>
+            </table>
+          </div>
+          <p class="notes" id="farm-notes"></p>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div role="tabpanel" id="panel-residential" aria-labelledby="tab-residential" hidden>
+        <h3>Residential / Farm Homesite Property Tax Estimator</h3>
+        <p class="muted small">Homes, farm residences, and farm homesites are assessed on market value, not on soil PI. In Illinois the assessed value is 33&#8531;% of market value, and the state equalization factor brings it to EAV. Homestead exemptions are then subtracted before the local tax rate is applied.</p>
+        <form id="res-form" novalidate>
+          <div class="grid grid-2">
+            <div>
+              <label for="res-market">Estimated market value of home and homesite ($)</label>
+              <input type="number" id="res-market" inputmode="decimal" min="0" step="100" placeholder="e.g. 200000">
+            </div>
+            <div>
+              <label for="res-general">General Homestead Exemption</label>
+              <select id="res-general">
+                <option value="other" selected>Yes &ndash; up to $6,000 EAV (most counties)</option>
+                <option value="contiguous">Yes &ndash; up to $8,000 EAV (counties next to Cook)</option>
+                <option value="cook">Yes &ndash; up to $10,000 EAV (Cook County)</option>
+                <option value="none">No general homestead exemption</option>
+              </select>
+            </div>
+            <div>
+              <label for="res-senior">Senior Citizens Homestead Exemption (age 65+)</label>
+              <select id="res-senior">
+                <option value="none" selected>Not applicable</option>
+                <option value="other">Yes &ndash; $5,000 EAV (most counties)</option>
+                <option value="contiguous">Yes &ndash; $8,000 EAV (Cook and counties next to Cook)</option>
+              </select>
+            </div>
+            <div>
+              <label for="res-other">Disabled veteran / other exemptions ($ of EAV)</label>
+              <input type="number" id="res-other" inputmode="decimal" min="0" step="100" value="0">
+              <p class="hint">For example, the Standard Homestead Exemption for Veterans with Disabilities is $2,500 or $5,000 EAV depending on disability rating, and the Homestead Exemption for Persons with Disabilities is $2,000 EAV.</p>
+            </div>
+            <div>
+              <label for="res-county">County quick-fill (typical composite rate on EAV)</label>
+              <select id="res-county">
+                <option value="">Choose a county&hellip;</option>
+                <option value="piatt">Piatt County (7.5%)</option>
+                <option value="champaign">Champaign County (7.8%)</option>
+                <option value="macon">Macon County (7.5%)</option>
+                <option value="mclean">McLean County (8.0%)</option>
+                <option value="sangamon">Sangamon County (7.5%)</option>
+                <option value="dewitt">DeWitt County (7.2%)</option>
+                <option value="douglas">Douglas County (7.0%)</option>
+                <option value="custom">Custom rate</option>
+              </select>
+            </div>
+            <div>
+              <label for="res-rate">Composite tax rate (% of EAV)</label>
+              <input type="number" id="res-rate" inputmode="decimal" min="0" max="30" step="0.0001" value="7.5">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn" id="res-calc">Estimate home property tax</button>
+          </div>
+        </form>
+
+        <div class="errors" id="res-errors" role="alert" hidden></div>
+
+        <div class="results" id="res-results" aria-live="polite" hidden>
+          <h3>Estimated home / homesite tax</h3>
+          <div class="stats">
+            <div class="stat primary"><span class="k">Estimated annual property tax</span><span class="v" id="res-annual">&mdash;</span></div>
+            <div class="stat"><span class="k">Estimated monthly</span><span class="v" id="res-monthly">&mdash;</span></div>
+            <div class="stat"><span class="k">Assessed value (EAV, 33&#8531;%)</span><span class="v" id="res-eav">&mdash;</span></div>
+            <div class="stat"><span class="k">Homestead exemptions</span><span class="v" id="res-exemptions">&mdash;</span></div>
+            <div class="stat"><span class="k">Taxable EAV</span><span class="v" id="res-taxable">&mdash;</span></div>
+            <div class="stat"><span class="k">Effective rate on market value</span><span class="v" id="res-effective">&mdash;</span></div>
+          </div>
+          <p class="notes">The General Homestead Exemption equals the increase in EAV over the property's 1977 EAV, up to the maximum shown, so some properties receive less than the maximum. Equalization factors, exemptions you have not claimed, and special assessments can change the actual bill.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="county-reference" aria-labelledby="county-heading">
+      <h2 id="county-heading">Central Illinois County Reference</h2>
+      <p>Tax rates vary by taxing district within each county, and school districts make up most of the rate. The composite rate is applied to EAV; the effective rate compares tax with market value. Use the rate on your own tax bill whenever possible. Farmland EAV comes from the certified Bulletin 810 PI values, not from market value.</p>
+      <p class="scroll-hint">Swipe sideways on the table to see every column.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Central Illinois county reference table">
+        <table id="county-table">
+          <thead>
+            <tr><th>County</th><th>Typical effective rate (on market value)</th><th>Typical composite rate range (on EAV)</th><th class="num">Quick-fill rate</th><th>Where to look up parcel PI / farm card</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Piatt</td><td>1.76&ndash;1.81%</td><td>6.5&ndash;8.5%</td><td class="num">7.5%</td><td><a href="https://www.piatt.gov/departments/assessor/" rel="noopener">Piatt County Supervisor of Assessments</a> &middot; <a href="https://maps.piattcounty.org/public/" rel="noopener">Piatt County GIS</a></td></tr>
+            <tr><td>Champaign</td><td>about 2.06%</td><td>6.5&ndash;9%</td><td class="num">7.8%</td><td><a href="https://www.champaigncountyil.gov/ccao/taxpayerresources.php" rel="noopener">Champaign County Assessment Office</a> &middot; <a href="https://www.ccgisc.org/" rel="noopener">Champaign County GIS Consortium</a></td></tr>
+            <tr><td>Macon</td><td>about 2.10%</td><td>6.5&ndash;8.5%</td><td class="num">7.5%</td><td><a href="https://maconcounty.illinois.gov/departments/supervisor-of-assessments/" rel="noopener">Macon County Supervisor of Assessments</a></td></tr>
+            <tr><td>McLean</td><td>2.11&ndash;2.17%</td><td>7&ndash;9%</td><td class="num">8.0%</td><td><a href="https://www.mcleancountyil.gov/112/Parcel-Information-Look-Up" rel="noopener">McLean County Parcel Information Look-Up</a></td></tr>
+            <tr><td>Sangamon</td><td>about 1.99%</td><td>6.5&ndash;8.5%</td><td class="num">7.5%</td><td><a href="https://sangamonil.gov/departments/s-z/supervisor-of-assessments" rel="noopener">Sangamon County Supervisor of Assessments</a> &middot; <a href="https://tax.sangamonil.gov/SangamonCountyWeb/app/searchByParcelNumber.action" rel="noopener">parcel search</a></td></tr>
+            <tr><td>DeWitt</td><td>1.78&ndash;1.85%</td><td>6&ndash;8.5%</td><td class="num">7.2%</td><td><a href="https://www.dewittcountyil.gov/departments/supervisor_of_assessments.php" rel="noopener">DeWitt County Supervisor of Assessments</a></td></tr>
+            <tr><td>Douglas</td><td>1.70&ndash;1.81%</td><td>6&ndash;8%</td><td class="num">7.0%</td><td><a href="https://douglascountyil.gov/supervisor-of-assessments" rel="noopener">Douglas County Supervisor of Assessments</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Rates shown are typical ranges for planning only and change every year. Ask the county clerk or supervisor of assessments for the official farm property record card, which lists soil types, acres, and adjusted PI by land use.</p>
+    </section>
+
+    <section class="card" id="pi-lookup" aria-labelledby="pi-heading">
+      <h2 id="pi-heading">2026 IDOR Bulletin 810 Certified Farmland Values (PI 82&ndash;130)</h2>
+      <p>Certified cropland EAV per acre for assessment year 2026. Permanent pasture is one-third of the cropland value (minimum $145.26) and other farmland is one-sixth (minimum $72.63). The 5-year capitalization rate is 5.27 percent.</p>
+      <details class="lookup" id="pi-lookup-details" open>
+        <summary>Show or hide the full PI 82&ndash;130 table</summary>
+        <div class="lookup-tools">
+          <div>
+            <label for="pi-search">Search by PI</label>
+            <input type="number" id="pi-search" inputmode="numeric" min="82" max="130" step="1" placeholder="e.g. 111">
+          </div>
+          <button type="button" class="btn btn-secondary" id="pi-search-clear">Clear search</button>
+        </div>
+        <p class="small" id="pi-search-status" aria-live="polite"></p>
+        <div class="pi-grid" id="pi-tables"></div>
+      </details>
+      <p class="small muted">Source: Illinois Department of Revenue, <a href="https://tax.illinois.gov/content/dam/soi/en/web/tax/localgovernments/property/farmland-assessment-certified-values/2026-farmland-certified-values.pdf" rel="noopener">Certified Values for Assessment Year 2026</a>.</p>
+    </section>
+
+    <section class="card" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Illinois Farmland Assessment FAQ</h2>
+
+      <div class="faq" id="faq-1">
+        <h3>How does Illinois calculate farmland property tax using the Productivity Index?</h3>
+        <p>Illinois does not assess farmland on its market sale price. Instead, the assessor identifies each soil type on the farm, assigns its Bulletin 810 average-management productivity index (PI), and adjusts that PI for slope and erosion. The adjusted, or debased, PI is matched to the equalized assessed value (EAV) per acre that the Illinois Department of Revenue certifies for that assessment year. The EAV per acre is multiplied by the acres of that soil, the results for every soil and land use are added together, and the total farmland EAV is multiplied by the local tax rate to produce the tax bill.</p>
+      </div>
+
+      <div class="faq" id="faq-2">
+        <h3>Bulletin 810 (tax) vs Bulletin 811 (sales/rent): why do the numbers differ?</h3>
+        <p>The University of Illinois published two productivity indexes for Illinois soils. Bulletin 810 rates soils under average management and is the index used to calculate Illinois farmland productivity for property tax. Bulletin 811 rates soils under optimum management and is the index used in farmland sales to value farm soils for productivity, and it is also widely used in cash-rent discussions. Bulletin 811 index values are higher than Bulletin 810 values for the same soil; for example, Drummer silty clay loam (soil 152) is PI 127 in Bulletin 810 but PI 144 in Bulletin 811. For a property tax estimate, use the Bulletin 810 PI shown on the farm assessment record, not a Bulletin 811 number from a sale listing.</p>
+      </div>
+
+      <div class="faq" id="faq-3">
+        <h3>What are cropland, pasture, and other farmland assessed at?</h3>
+        <p>Cropland is assessed at the full certified EAV for its adjusted PI. Permanent pasture is assessed at one-third of the certified cropland EAV for its adjusted PI, but not less than one-third of the cropland EAV for the lowest certified PI, which is $145.26 per acre for 2026. Other farmland, such as woodland, woodlots, woodland pasture, and farm building lots other than homesites, is assessed at one-sixth of the certified cropland EAV, but not less than one-sixth of the lowest certified cropland EAV, which is $72.63 per acre for 2026. Wasteland that contributes to the farm is generally assessed at that same one-sixth minimum, and wasteland with no contributory value may receive a zero assessment.</p>
+      </div>
+
+      <div class="faq" id="faq-4">
+        <h3>What is a "debased" PI and the 10% assessment-change limit (median PI 111, +$56.71 cap for 2026)?</h3>
+        <p>A debased PI is the soil's Bulletin 810 productivity index after it has been reduced for slope and erosion, and sometimes for flooding or other limitations. For example, a soil with a PI of 108 mapped as 280C2 is adjusted by 93 percent for slope and erosion, giving a debased PI of 100. Separately, state law says that the certified EAV per acre for any PI cannot rise or fall by more than 10 percent of the prior year's certified value of the median cropped soil, which is PI 111. For assessment year 2026, 10 percent of the 2025 certified value at PI 111 is $56.71, so the certified table reflects that limit rather than the full value that farm income alone would support.</p>
+      </div>
+
+      <div class="faq" id="faq-5">
+        <h3>How do I find the soil types and PI on my farm?</h3>
+        <p>The best source is the farm property record card kept by your county supervisor of assessments or township assessor, which lists each soil ID, its acres, the adjusted PI, the land-use category, and the certified value used. You can ask that office for a copy by parcel number, and many counties also offer an online GIS or parcel search. You can also map your soils yourself with the free <a href="https://websoilsurvey.nrcs.usda.gov/app/" rel="noopener">USDA NRCS Web Soil Survey</a> and match each soil ID to its Bulletin 810 PI in IDOR Publication 122, then apply the slope and erosion adjustment. If your own estimate differs from the assessment record, the county assessment office is the official source.</p>
+      </div>
+    </section>
+
+    <section class="card" id="related-tools" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related Illinois Homeowner Tools</h2>
+      <a class="crosslink" href="https://vr47rvz2tc-sketch.github.io/ameren-il-calculator/">
+        <span class="eyebrow">Ameren Illinois</span>
+        <strong>Planning solar, battery storage, or backup power on your property? Try our Ameren Illinois Electric Rate, Illinois Shines &amp; Backup Power Calculator</strong>
+        <span class="small muted">Compare electric rates, estimate Illinois Shines solar and battery incentives, and size backup power for outages.</span>
+      </a>
+    </section>
+
+    <section class="prose small muted" aria-label="Disclaimer">
+      <p><strong>Disclaimer:</strong> This calculator is an independent educational tool and is not affiliated with the Illinois Department of Revenue or any county. Results are estimates only. Verify assessments with your county supervisor of assessments and tax amounts with your county treasurer. See <a href="about.html">About &amp; Methodology</a> for sources and formulas.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="./">Calculator</a> &middot; <a href="about.html">About &amp; Methodology</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="https://vr47rvz2tc-sketch.github.io/ameren-il-calculator/">Ameren Illinois Calculator</a></p>
+      <p>Data: Illinois Department of Revenue certified farmland values for assessment year 2026. Estimates only.</p>
+    </div>
+  </footer>
+
+  <template id="soil-row-template">
+    <div class="soil-row">
+      <div class="f-parcel"><label>Parcel</label><input type="text" class="in-parcel" maxlength="40" placeholder="Parcel 1"></div>
+      <div class="f-soil"><label>Soil ID (optional)</label><input type="text" class="in-soil" maxlength="20" placeholder="e.g. 152"></div>
+      <div class="f-use"><label>Land use</label>
+        <select class="in-use">
+          <option value="cropland">Cropland (100%)</option>
+          <option value="pasture">Permanent pasture (1/3)</option>
+          <option value="other">Other farmland / woodland (1/6)</option>
+          <option value="wasteland_contrib">Wasteland, contributory</option>
+          <option value="wasteland_noncontrib">Wasteland, non-contributory</option>
+        </select>
+      </div>
+      <div class="f-pi"><label>Adjusted PI</label><input type="number" class="in-pi" inputmode="decimal" min="0" max="130" step="1" placeholder="82–130"></div>
+      <div class="f-acres"><label>Acres</label><input type="number" class="in-acres" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="row-actions"><span class="row-num"></span><button type="button" class="btn btn-danger remove-row" aria-label="Remove this soil row">Remove</button></div>
+    </div>
+  </template>
+
+  <script src="calc-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
